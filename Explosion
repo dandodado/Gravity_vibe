@@ -1,0 +1,33 @@
+class Explosion {
+  constructor(x, y) {
+    this.pos = createVector(x, y);
+    this.particles = [];
+    this.lifespan = 255;
+    for (let i = 0; i < 10; i++) {
+      this.particles.push({
+        pos: this.pos.copy(),
+        vel: p5.Vector.random2D().mult(random(1, 4)),
+        size: random(2, 6)
+      });
+    }
+  }
+
+  update() {
+    this.lifespan -= 10;
+    for (let p of this.particles) {
+      p.pos.add(p.vel);
+    }
+  }
+
+  show() {
+    noStroke();
+    fill(255, 200, 255, this.lifespan);
+    for (let p of this.particles) {
+      ellipse(p.pos.x, p.pos.y, p.size);
+    }
+  }
+
+  finished() {
+    return this.lifespan < 0;
+  }
+}
